@@ -236,6 +236,7 @@ services:
       --master spark://spark:7077
       --conf spark.cores.max=${SPARK_STREAM_MAX_CORES}
       --conf spark.executor.cores=${SPARK_STREAM_EXECUTOR_CORES}
+      --conf spark.executor.memory=${SPARK_STREAM_EXECUTOR_MEMORY}
       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
       /opt/spark/jobs/bronze_stream.py
 
@@ -255,6 +256,7 @@ services:
       --master spark://spark:7077
       --conf spark.cores.max=${SPARK_STREAM_MAX_CORES}
       --conf spark.executor.cores=${SPARK_STREAM_EXECUTOR_CORES}
+      --conf spark.executor.memory=${SPARK_STREAM_EXECUTOR_MEMORY}
       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
       /opt/spark/jobs/silver_stream.py
 
@@ -274,6 +276,7 @@ services:
       --master spark://spark:7077
       --conf spark.cores.max=${SPARK_STREAM_MAX_CORES}
       --conf spark.executor.cores=${SPARK_STREAM_EXECUTOR_CORES}
+      --conf spark.executor.memory=${SPARK_STREAM_EXECUTOR_MEMORY}
       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
       /opt/spark/jobs/hourly_metrics.py
 
@@ -294,6 +297,7 @@ services:
       --master spark://spark:7077
       --conf spark.cores.max=${SPARK_STREAM_MAX_CORES}
       --conf spark.executor.cores=${SPARK_STREAM_EXECUTOR_CORES}
+      --conf spark.executor.memory=${SPARK_STREAM_EXECUTOR_MEMORY}
       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
       /opt/spark/jobs/product_metrics.py
 
@@ -314,6 +318,7 @@ services:
       --master spark://spark:7077
       --conf spark.cores.max=${SPARK_STREAM_MAX_CORES}
       --conf spark.executor.cores=${SPARK_STREAM_EXECUTOR_CORES}
+      --conf spark.executor.memory=${SPARK_STREAM_EXECUTOR_MEMORY}
       --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1
       /opt/spark/jobs/user_metrics.py
 
@@ -334,6 +339,7 @@ services:
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
       AIRFLOW_UID: "50000" # Allows Airflow to use the correct UID inside the container.
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False" # auto active dags
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY}
 
       # Airflow user configuration.
       AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME}
@@ -371,6 +377,7 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false" # Disables the loading of example DAGs. This keeps our interface clean.
       AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC # Executes the DAGs using the UTC time zone.
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False" # auto active dags
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY}
 
       # PostgreSQL variables used by Airflow and DockerOperator.
       POSTGRES_HOST: ${POSTGRES_HOST}
@@ -407,6 +414,7 @@ services:
       AIRFLOW__CORE__LOAD_EXAMPLES: "false" # No example DAGs.
       AIRFLOW__CORE__DEFAULT_TIMEZONE: UTC  # Default time zone.
       AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False" # auto active dags
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_WEBSERVER_SECRET_KEY}
 
       # PostgreSQL variables used by Airflow and DockerOperator.
       POSTGRES_HOST: ${POSTGRES_HOST}

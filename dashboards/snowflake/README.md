@@ -1,3 +1,5 @@
+[← Retour au projet principal](../../README.md#snowflake-e-commerce-analytics-dashboard)
+
 # Snowflake E-commerce Analytics Dashboard
 
 ## Overview
@@ -143,3 +145,5 @@ This dashboard demonstrates the integration of modern data engineering and analy
 - Writing analytical SQL queries.
 - Developing interactive business dashboards with Streamlit.
 - Connecting data engineering pipelines to business intelligence use cases.
+
+[← Retour au projet principal](../../README.md#snowflake-e-commerce-analytics-dashboard)

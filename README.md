@@ -831,6 +831,12 @@ Verify the relevant dbt profile, database connection and source tables.
 
 For Snowflake, check that the RAW tables contain the expected records.
 
+## BI dashbords
+
+### Snowflake E-commerce Analytics Dashboard
+
+- [Snowflake](./dashboards/snowflake/README.md)
+
 ## Project progress
 
 - [x] Setup infrastructure (Docker, Kafka, Spark, Postgres)
@@ -973,7 +979,7 @@ For Snowflake, check that the RAW tables contain the expected records.
         - [x] Snowflake export task : Load gold data into snowflake RAW stage
         - [x] dbt task (Run dbt transformations)
 - [x] BI dashboard
-    - [ ] Snowsight
+    - [x] Streamlit
     - [ ] PowerBI
     - [ ] Métabase
     - [ ] Grafana
@@ -990,7 +996,6 @@ Potential extensions include:
 - Add monitoring and alerting for streaming applications.
 - Improve pipeline observability and failure notifications.
 - Implement CI/CD automation for code quality and pipeline validation.
-- Add BI dashboards on top of analytical marts.
 - Explore cloud deployment and additional data warehouse integrations.
 
 ## Author

@@ -837,6 +837,10 @@ For Snowflake, check that the RAW tables contain the expected records.
 
 - [Snowflake](./dashboards/snowflake/README.md)
 
+### Power BI E-commerce Analytics Dashboard
+
+- [PowerBI](./dashboards/powerBI/README.md)
+
 ## Project progress
 
 - [x] Setup infrastructure (Docker, Kafka, Spark, Postgres)
